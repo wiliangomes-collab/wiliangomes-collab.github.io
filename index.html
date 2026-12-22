@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wilian Gomes portfolio</title>
+<meta name="claude:search" content="A trilingual (English, French, Portuguese) learning experience design portfolio with a language switcher. It shows a portrait, a design-cycle diagram, a glossary of instructional design methods, three illustrated case studies and an interactive before-and-after job-aid checklist. Similar to a UX or instructional design case-study portfolio.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Learning Experience Designer and Instructional Designer portfolio: needs analysis, adult learning, performance support, learning analytics, ADDIE, Kirkpatrick, UDL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1826);--ink:light-dark(#13233a,#e8eef6);--soft:light-dark(#4a5b70,#a9b8ca);--blue:#0f4c81;--blue2:light-dark(#1f6fb2,#6fb0ea);--tint:light-dark(#eaf3fb,#132438);--line:light-dark(#d5e2ee,#24384f);--coral:#f2694a;--coral-ink:light-dark(#b8432a,#ff9a80);--green:#1f9d6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(27px,3.4vw,40px)}h3{font-size:18px;line-height:1.3}
+p{margin:0 0 1em;max-width:70ch}a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.tint{background:var(--tint)}
+.small{font-size:14.5px;color:var(--soft)}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.langbar{position:fixed;top:12px;right:max(2vw,12px);z-index:5;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 4px 18px rgba(15,76,129,.18)}
+.langbar button{min-width:44px;min-height:40px;border:0;border-radius:999px;background:transparent;color:#0f4c81;font-weight:700;cursor:pointer}
+.langbar button[aria-pressed=true]{background:#0f4c81;color:#fff}
+
+.hero{background:var(--blue);color:#fff;padding-top:clamp(64px,7vw,88px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{display:flex;gap:26px;align-items:center}
+.photo{width:clamp(130px,17vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.25);flex:none}
+.hero h1{font-size:clamp(32px,4.2vw,50px);color:#fff}
+.role{font-weight:600;color:#ffd2c6;font-size:15.5px;margin-bottom:10px}
+.kw{color:#cfe2f5;font-size:15px;margin:0}
+.lead{font-size:19px;color:#fff}
+.pitch p{color:#dbe9f7}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid #8fbbe3;color:#fff;font-weight:700;text-decoration:none}
+.links .cta{background:var(--coral);border-color:var(--coral);color:#1b0f0b}
+.hero .wrap.jump{display:flex;gap:6px;margin-top:clamp(28px,4vw,44px);padding-bottom:12px;white-space:nowrap}
+.jump button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.12);color:#fff;font-weight:600;cursor:pointer}
+.jump button:hover{background:rgba(255,255,255,.22)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.who{flex-direction:column;align-items:flex-start}}
+
+.ap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:14px 16px;border-radius:16px;background:var(--tint)}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px}
+.steps span{font-size:15.5px;color:var(--soft)}
+.cycle{width:100%;max-width:440px;margin:0 auto 18px;display:block}
+.cycle .ring{stroke:var(--line)}.cycle .nd{fill:var(--blue)}.cycle .nt{fill:#fff;font:700 14px "Plus Jakarta Sans",sans-serif}
+.cycle .ct{fill:var(--ink);font:800 22px "Plus Jakarta Sans",sans-serif}.cycle .cs{fill:var(--soft);font:14px Inter,sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:900px){.ap{grid-template-columns:1fr}}
+
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:7px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.mgrid{grid-template-columns:1fr}}
+
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--coral-ink);margin-bottom:8px}
+.case .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:30px}
+.case .head.solo{grid-template-columns:minmax(0,1fr)}
+figure{margin:0}
+figure img{border-radius:16px;box-shadow:0 12px 34px rgba(15,76,129,.16);border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.fact{border-radius:14px;padding:12px 14px;background:var(--blue);color:#fff}
+.fact b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(19px,2vw,24px);line-height:1.15}
+.fact span{font-size:13.5px;color:#d3e4f5}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.cols ul,.two ul{margin:0;padding-left:1.1em}.cols li,.two li{margin-bottom:7px;font-size:15.5px}
+@media(max-width:900px){.case .head,.cols{grid-template-columns:1fr}}
+@media(max-width:460px){.facts{grid-template-columns:1fr}}
+
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.ph div{border-radius:14px;padding:16px;background:var(--tint);border-top:4px solid var(--blue2)}
+.ph b{display:block;font-family:"Plus Jakarta Sans",sans-serif;margin-bottom:6px}
+.ph span{font-size:15px;color:var(--soft)}
+.aidh{font-size:22px}
+.ba{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:10px}
+.lbl{font-weight:700;font-size:14.5px;margin:0 0 10px;color:var(--coral-ink)}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);box-shadow:0 10px 30px rgba(15,76,129,.10)}
+.count{font-size:14px;color:var(--soft)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;padding-bottom:4px}
+.tabs button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:52px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left}
+.tabs button span{font-weight:700;font-size:14.5px}
+.tabs small{font-size:13px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button[aria-selected=true] small{color:#d3e4f5}
+.tabs button.done{border-color:var(--green)}
+.tabs button.done small::after{content:" ✓";color:var(--green);font-weight:700}
+.tabs button[aria-selected=true].done small::after{color:#bff0d8}
+.grp{min-height:300px}
+.next{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--coral);color:#1b0f0b;font-weight:700;cursor:pointer}
+.grp label{display:flex;gap:10px;align-items:center;min-height:40px;padding:4px 6px;border-radius:8px;font-size:15.5px;cursor:pointer}
+.grp label:hover{background:var(--tint)}
+.grp input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.reset{margin-top:12px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600;cursor:pointer}
+@media(max-width:900px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.foot{background:var(--blue);color:#dbe9f7}
+.foot h2{color:#fff}.foot a{color:#fff}
+.contact{font-size:17px}
+.li .facts{margin:0 0 20px}
+.lgs{display:grid;gap:14px;margin-top:18px}
+.lt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15.5px}
+.lt span{color:var(--soft);font-size:14.5px}
+.lb{height:10px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:5px}
+.lb i{display:block;height:100%;background:var(--blue2);border-radius:99px}
+</style>
+</head>
+<body>
+<div class="langbar" role="group" aria-label="Language · Langue · Idioma"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
+<main lang="en" id="m-en">
+<header class="band hero"><div class="wrap">
+ <div class="who">
+  <img class="photo" src="img/wilian.jpg" width="260" height="260" alt="Portrait of Wilian Gomes da Silva">
+  <div>
+   <div class="role">Learning Experience Designer · Instructional Designer · Educational Designer</div>
+   <h1>Wilian Gomes da Silva</h1>
+   <p class="kw">Needs analysis · Adult learning · Performance support · Learning analytics · AI-enabled content development</p>
+  </div>
+ </div>
+ <div class="pitch">
+  <p class="lead">I design learning experiences that start from the real job: I analyze where performance breaks down, design the simplest solution that helps people do the work right, and measure whether it worked.</p>
+  <p>Seven years leading operational teams in corporate travel and events, and since 2020 the full instructional design cycle, from needs analysis to evaluation, for my own digital school. Languages: Portuguese, English, French, Spanish and Esperanto.</p>
+  <div class="links"><a class="cta" href="#contact-en" data-go="en-contact">Contact me</a><a href="https://linkedin.com/in/wiliangomes">LinkedIn</a></div>
+ </div>
+</div>
+<nav class="wrap scroll jump" aria-label="Sections"><button type="button" data-go="en-approach">Approach</button><button type="button" data-go="en-methods">Methods</button><button type="button" data-go="en-c1">Case 1</button><button type="button" data-go="en-c2">Case 2</button><button type="button" data-go="en-c3">Case 3</button><button type="button" data-go="en-langs">Languages</button><button type="button" data-go="en-tools">Tools</button></nav>
+</header>
+
+<section class="band" id="en-approach"><div class="wrap ap">
+ <div>
+  <h2>How I design a learning experience</h2><p>I start from the work, not the content. Training is only one possible answer: sometimes a job aid, a clearer process or better feedback closes the performance gap faster.</p>
+  <ol class="steps"><li><b>Analyze</b><span>Needs analysis and task analysis with leaders and subject matter experts (SMEs); observation and job shadowing to find the real performance gap.</span></li><li><b>Design</b><span>Measurable, task-based learning objectives (Bloom&#x27;s taxonomy) and backward design: decide the evidence of success first.</span></li><li><b>Develop</b><span>Storyboards and rapid prototypes, reviewed with SMEs; accessible, mobile-friendly content.</span></li><li><b>Implement</b><span>Pilot with a small group, then roll out with change support and clear communication.</span></li><li><b>Evaluate</b><span>Formative and summative assessment and Kirkpatrick&#x27;s four levels; iterate on the data.</span></li></ol>
+ </div>
+ <div class="side"><svg class="cycle" viewBox="0 0 520 460" role="img" aria-label="Analyze → Design → Develop → Implement → Evaluate"><defs><marker id="ar-en" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2694a"/></marker></defs><circle cx="260" cy="230" r="150" fill="none" class="ring" stroke-width="2" stroke-dasharray="4 8"/><g fill="none" stroke="#f2694a" stroke-width="3" marker-end="url(#ar-en)"><path d="M310.0 88.6A150 150 0 0 1 379.0 138.7"/><path d="M409.9 233.9A150 150 0 0 1 383.6 315.0"/><path d="M302.7 373.8A150 150 0 0 1 217.3 373.8"/><path d="M136.4 315.0A150 150 0 0 1 110.1 233.9"/><path d="M141.0 138.7A150 150 0 0 1 210.0 88.6"/></g><circle cx="260.0" cy="80.0" r="50" class="nd"/><text x="260.0" y="85.0" text-anchor="middle" class="nt">Analyze</text><circle cx="402.7" cy="183.6" r="50" class="nd"/><text x="402.7" y="188.6" text-anchor="middle" class="nt">Design</text><circle cx="348.2" cy="351.4" r="50" class="nd"/><text x="348.2" y="356.4" text-anchor="middle" class="nt">Develop</text><circle cx="171.8" cy="351.4" r="50" class="nd"/><text x="171.8" y="356.4" text-anchor="middle" class="nt">Implement</text><circle cx="117.3" cy="183.6" r="50" class="nd"/><text x="117.3" y="188.6" text-anchor="middle" class="nt">Evaluate</text><text x="260" y="226" text-anchor="middle" class="ct">Real work</text><text x="260" y="252" text-anchor="middle" class="cs">people · tasks · results</text></svg>
+  <h3>Choosing the right format</h3><p class="small">I weigh the business objective, the audience and their context, task complexity and frequency, the timeline and the resources available.</p>
+  <div class="row"><b>Simple, frequent task</b><span>Job aid, checklist or microlearning video at the point of need</span></div><div class="row"><b>Complex or high-risk process</b><span>Scenario-based e-learning with practice and feedback</span></div><div class="row"><b>Skills that need coaching</b><span>Instructor-led training (ILT) or virtual sessions, with side-by-side follow-up</span></div><div class="row"><b>New tool or process</b><span>Change support: quick guides, walkthroughs and Q&amp;A with supervisors</span></div>
+ </div>
+</div></section>
+
+<section class="band tint" id="en-methods"><div class="wrap">
+ <h2>Methods and frameworks I apply</h2>
+ <div class="mgrid"><div><h3>Design models</h3><div class="chips"><span>ADDIE</span><span>SAM and agile iteration</span><span>Backward design</span><span>Design thinking</span><span>Human-centered design</span><span>Service design</span></div></div><div><h3>Learning science</h3><div class="chips"><span>Adult learning principles (andragogy)</span><span>Bloom&#x27;s taxonomy</span><span>Cognitive load theory</span><span>Spaced repetition and retrieval practice</span><span>Scaffolding</span><span>Flipped classroom and blended learning</span></div></div><div><h3>Learner experience</h3><div class="chips"><span>Learner personas</span><span>Learner journey mapping</span><span>Universal Design for Learning (UDL)</span><span>Accessibility (WCAG good practices)</span><span>Gamification</span><span>Microlearning</span></div></div><div><h3>Performance and evaluation</h3><div class="chips"><span>Training needs analysis (TNA)</span><span>Performance consulting</span><span>Performance support and job aids</span><span>Rubrics, formative and summative assessment</span><span>Kirkpatrick evaluation model</span><span>Learning analytics and data-informed iteration</span></div></div></div>
+</div></section>
+
+<section class="band case" id="en-c1"><div class="wrap">
+ <div class="head"><div><span class="tag">Case 1 · Centro de Cultura Internacional · 2020–present</span><h2>A digital learning ecosystem for one-to-one language learning</h2><p>Adult learners in private lessons wanted fast progress in speaking, but class time went to content they could study alone. I redesigned the learner experience around a flipped, blended model and designed the LMS to support it.</p><div class="facts"><div class="fact"><b>5</b><span>languages, aligned to the CEFR</span></div><div class="fact"><b>60–80%</b><span>of live time spoken by the learner</span></div><div class="fact"><b>Weekly</b><span>data-informed focus for each learner</span></div></div></div>
+ <figure><img src="img/case1-site.jpg" width="1200" height="534" alt="Home page of the school&#x27;s website, describing the LMS, one-to-one live lessons and learning analytics" loading="lazy"><figcaption>The school&#x27;s public website. I designed the course architecture, the LMS and the learning analytics.</figcaption></figure></div>
+ <div class="cols"><div><h3>Analysis</h3><ul><li>Diagnostic conversation and placement against CEFR descriptors.</li><li>Learner personas and goals mapped to tracks: business, travel, exam preparation, everyday life.</li></ul></div><div><h3>Solution</h3><ul><li>Flipped classroom: vocabulary, grammar, listening and activities on the LMS before each live lesson.</li><li>One-to-one live lessons focused on speaking practice with the same mentor.</li><li>AI transcription of each lesson feeds a personal Digital Notebook.</li><li>Learning community with weekly discussion prompts.</li></ul></div><div><h3>Evaluation</h3><ul><li>Learning analytics on speaking and vocabulary retention set next week&#x27;s focus.</li><li>Speaking and writing assessed with stated criteria (rubrics).</li><li>Continuous learner feedback; published average rating 5.0/5.</li></ul></div></div>
+</div></section>
+
+<section class="band case tint" id="en-c2"><div class="wrap">
+ <div class="head"><div><span class="tag">Case 2 · Exam-preparation course · launching January 2027</span><h2>Preparing a volunteer team for an official language certification</h2><p>A volunteer cultural project set a goal: every volunteer holding an official CEFR-based Esperanto certificate (B1, B2 or C1) within two years. Learners had mixed levels, limited time and no exam experience. I designed the 15-week online program, the materials, the follow-up system and the reporting for the funder.</p><div class="facts"><div class="fact"><b>15 × 90 min</b><span>live online sessions, 22.5 h</span></div><div class="fact"><b>Up to 40</b><span>learners; 21 volunteers first</span></div><div class="fact"><b>3 levels</b><span>simulated by every learner</span></div></div></div>
+ <figure><img src="img/case2-method.jpg" width="1100" height="618" alt="Slide from the course proposal showing the weekly method: mock exam at home, answer check in class, improvement" loading="lazy"><figcaption>A slide from the course proposal (in Esperanto): the weekly learning cycle.</figcaption></figure></div>
+ <div class="cols"><div><h3>Design decisions</h3><ul><li>Weekly cycle: timed mock exam at home, answer check and error analysis in class, then targeted practice.</li><li>The same 90-minute structure every week to reduce cognitive load.</li><li>Progression B1 → B2 → C1, from grammar and reading to listening, writing and the oral exam.</li><li>Content checked against the 2023 official exam regulations.</li></ul></div><div><h3>Performance support</h3><ul><li>Individual feedback on every letter with the official rubric, error codes and three priorities.</li><li>Personal error notebook, also used to choose the exam level.</li><li>Oral practice in trios (candidate, examiner, observer) with task cards and observation sheets.</li><li>Teacher&#x27;s and assistant&#x27;s manuals with the calendar of every task.</li></ul></div><div><h3>Evaluation (Kirkpatrick)</h3><ul><li>Level 1 · Reaction: surveys before, mid-course and at the end.</li><li>Level 2 · Learning: weekly mock exams scored like the real exam.</li><li>Level 3 · Behavior: full oral simulations in front of a mock panel.</li><li>Level 4 · Results: official exam results, reported to the funder after each phase.</li></ul></div></div>
+</div></section>
+
+<section class="band case" id="en-c3"><div class="wrap">
+ <div class="head solo"><div><span class="tag">Case 3 · Grupo PWR, corporate incentive travel · 2016–2019</span><h2>A performance-support kit for back-office and on-site operations</h2><p>Every incentive trip involved dozens of suppliers, hundreds of details and a tour conductor working alone, far from the office. As Operations Manager I relied on a standard four-phase kit of templates, checklists and job aids, so that every team member delivered the same quality and what we learned on one trip reached the next.</p><div class="facts"><div class="fact"><b>4 phases</b><span>from pre-event to post-event</span></div><div class="fact"><b>34 items</b><span>in the tour conductor checklist</span></div><div class="fact"><b>2 languages</b><span>supplier templates in PT and EN</span></div></div></div></div>
+ <div class="ph"><div><b>1 · Pre-event</b><span>Supplier requests (RFP) in PT and EN, cost and profitability sheets, proposal and contract templates.</span></div><div><b>2 · Confirmation</b><span>Participant materials: itinerary, travel tips, pocket guide, welcome and farewell letters.</span></div><div><b>3 · On site</b><span>Tour conductor checklist and kit, daily follow-up, incident handling.</span></div><div><b>4 · Post-event</b><span>Satisfaction survey and tabulation, supplier feedback, trip report, profitability review.</span></div></div>
+ <div class="ba">
+  <div><h3 class="aidh">Job aid: the tour conductor&#x27;s pre-departure kit</h3><p>The original checklist listed 34 items in two columns, in no particular order. I redesigned it as a job aid: items grouped by type of task, duplicates merged (34 items became 29) and each group in its own tab, so the conductor works through one short group at a time and sees progress at a glance. The same logic applies to back-office and vendor-facing teams: short, used at the point of need, and linked to a feedback loop (satisfaction survey, supplier feedback, trip report) that improves the next version.</p><p class="small">Interactive sample: tick the items to see progress. Nothing is saved or sent.</p></div>
+  <div class="card kit" data-ready="{k} of {n} ready">
+   <h3>Before departure: tour conductor kit</h3><div class="count"></div><div class="bar"><i></i></div><div class="tabs" role="tablist"><button type="button" role="tab" id="en-t0" aria-controls="en-p0" aria-selected="true" tabindex="0"><span>Documents and lists</span><small></small></button><button type="button" role="tab" id="en-t1" aria-controls="en-p1" aria-selected="false" tabindex="-1"><span>Participant care</span><small></small></button><button type="button" role="tab" id="en-t2" aria-controls="en-p2" aria-selected="false" tabindex="-1"><span>On the ground</span><small></small></button><button type="button" role="tab" id="en-t3" aria-controls="en-p3" aria-selected="false" tabindex="-1"><span>Money</span><small></small></button><button type="button" role="tab" id="en-t4" aria-controls="en-p4" aria-selected="false" tabindex="-1"><span>After the trip</span><small></small></button></div><div class="grp" role="tabpanel" id="en-p0" aria-labelledby="en-t0"><label><input type="checkbox" id="en-c1"> Day-by-day itinerary</label><label><input type="checkbox" id="en-c2"> Outbound flights, alphabetical and by flight</label><label><input type="checkbox" id="en-c3"> Return flights, alphabetical and by flight</label><label><input type="checkbox" id="en-c4"> Domestic and in-destination flight lists</label><label><input type="checkbox" id="en-c5"> Hotel rooming lists</label><label><input type="checkbox" id="en-c6"> Passport copies</label><label><input type="checkbox" id="en-c7"> Two sheets of name labels</label><button type="button" class="next">Next group →</button></div><div class="grp" role="tabpanel" id="en-p1" aria-labelledby="en-t1" hidden><label><input type="checkbox" id="en-c8"> Dietary restrictions list</label><label><input type="checkbox" id="en-c9"> Health issues list</label><label><input type="checkbox" id="en-c10"> Group and staff health insurance</label><label><input type="checkbox" id="en-c11"> First-aid kit</label><label><input type="checkbox" id="en-c12"> Birthday list</label><label><input type="checkbox" id="en-c13"> Gift delivery schedule</label><label><input type="checkbox" id="en-c14"> Travel tips copy</label><button type="button" class="next">Next group →</button></div><div class="grp" role="tabpanel" id="en-p2" aria-labelledby="en-t2" hidden><label><input type="checkbox" id="en-c15"> Useful phone numbers</label><label><input type="checkbox" id="en-c16"> Airport and coach signs</label><label><input type="checkbox" id="en-c17"> Phones or radios</label><label><input type="checkbox" id="en-c18"> Local and business cards</label><label><input type="checkbox" id="en-c19"> Menus</label><label><input type="checkbox" id="en-c20"> Welcome, farewell and other letters</label><label><input type="checkbox" id="en-c21"> Supplier inspection report</label><button type="button" class="next">Next group →</button></div><div class="grp" role="tabpanel" id="en-p3" aria-labelledby="en-t3" hidden><label><input type="checkbox" id="en-c22"> Corporate credit card</label><label><input type="checkbox" id="en-c23"> Debit card for cash</label><label><input type="checkbox" id="en-c24"> Participants&#x27; cash allowance</label><label><input type="checkbox" id="en-c25"> Cash allowance signature list</label><label><input type="checkbox" id="en-c26"> Travel expense sheet</label><button type="button" class="next">Next group →</button></div><div class="grp" role="tabpanel" id="en-p4" aria-labelledby="en-t4" hidden><label><input type="checkbox" id="en-c27"> Participant satisfaction forms</label><label><input type="checkbox" id="en-c28"> Expense report</label><label><input type="checkbox" id="en-c29"> Post-trip report</label></div>
+   <button class="reset" type="button">Clear all</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band li" id="en-langs"><div class="wrap two">
+ <div><h2>Languages and international experience</h2><p>I work comfortably across languages and cultures: I have trained, coordinated and supported people from many countries, in person and online.</p>
+  <div class="lgs"><div class="lg"><div class="lt"><b>Portuguese</b><span>Native</span></div><div class="lb"><i style="width:100%"></i></div></div><div class="lg"><div class="lt"><b>English</b><span>Fluent</span></div><div class="lb"><i style="width:92%"></i></div></div><div class="lg"><div class="lt"><b>French</b><span>Fluent</span></div><div class="lb"><i style="width:88%"></i></div></div><div class="lg"><div class="lt"><b>Spanish</b><span>Fluent</span></div><div class="lb"><i style="width:90%"></i></div></div><div class="lg"><div class="lt"><b>Esperanto</b><span>Fluent · C1 certified (UEA-KER, 2018)</span></div><div class="lb"><i style="width:88%"></i></div></div><div class="lg"><div class="lt"><b>Russian</b><span>Basic to intermediate</span></div><div class="lb"><i style="width:35%"></i></div></div></div>
+ </div>
+ <div><div class="facts"><div class="fact"><b>26</b><span>countries visited</span></div><div class="fact"><b>22</b><span>countries where I coordinated corporate incentive trips</span></div><div class="fact"><b>PT · EN · FR</b><span>trained technical translator</span></div></div><ul><li>Language studies in Montreal, Canada (ILSC, 2014; Sprachcaffe, 2018).</li><li>Lived and worked in Malta as Project Manager for international incentive travel and events (2019–2020).</li><li>Coordinated corporate groups on site abroad and worked daily with destination management companies, hotels and suppliers in English and Spanish.</li><li>Licensed tour guide (CADASTUR): Esperanto-language excursions at Brazilian congresses and guided groups in Portugal.</li><li>Co-organizer of regional Esperanto congresses in Brazil.</li></ul></div>
+</div></section>
+
+<section class="band tint" id="en-tools"><div class="wrap two">
+ <div><h2>Tools I work with</h2><div class="chips"><span>LMS design and administration (proprietary platform)</span><span>Google Classroom</span><span>Google Meet</span><span>Google Workspace</span><span>Microsoft 365</span><span>Claude (generative AI)</span><span>Google Gemini (Certified Educator)</span><span>Articulate Storyline 360 (introductory)</span><span>Learning analytics dashboards</span><span>Surveys, forms and rubrics</span></div></div>
+ <div><h2>Education</h2><ul><li>Specialization in Educational Design (UFR, in progress)</li><li>Specialization in Digital Competencies (UERN, in progress)</li><li>Specialization in Applied Linguistics (UFMS)</li><li>Specialization in Pedagogical Practices (IFNMG)</li><li>Bachelor&#x27;s in Translation PT/EN/FR and Teaching Degree in Languages (Mackenzie)</li></ul></div>
+</div></section>
+
+<footer class="band foot" id="en-contact"><div class="wrap">
+ <h2>Let&#x27;s talk</h2><p>Happy to walk you through sample courses, materials and learning analytics in an interview.</p>
+ <p class="contact">wilian.gomes@culturainternacional.net · +55 11 96122-5983 · <a href="https://linkedin.com/in/wiliangomes">linkedin.com/in/wiliangomes</a><br>São José dos Campos, Brazil · remote</p>
+</div></footer>
+</main><main lang="fr" id="m-fr" hidden>
+<header class="band hero"><div class="wrap">
+ <div class="who">
+  <img class="photo" src="img/wilian.jpg" width="260" height="260" alt="Portrait de Wilian Gomes da Silva">
+  <div>
+   <div class="role">Learning Experience Designer · Concepteur pédagogique · Ingénieur pédagogique</div>
+   <h1>Wilian Gomes da Silva</h1>
+   <p class="kw">Analyse des besoins · Andragogie · Aide à la performance · Learning analytics · IA au service des contenus</p>
+  </div>
+ </div>
+ <div class="pitch">
+  <p class="lead">Je conçois des expériences d&#x27;apprentissage qui partent du travail réel : j&#x27;analyse où la performance se dégrade, je conçois la solution la plus simple pour aider les personnes à bien faire leur travail, puis je mesure si elle a fonctionné.</p>
+  <p>Sept ans à la tête d&#x27;équipes opérationnelles dans le voyage d&#x27;affaires et l&#x27;événementiel, et depuis 2020 tout le cycle de l&#x27;ingénierie pédagogique, de l&#x27;analyse des besoins à l&#x27;évaluation, pour ma propre école numérique. Langues : portugais, anglais, français, espagnol et espéranto.</p>
+  <div class="links"><a class="cta" href="#contact-fr" data-go="fr-contact">Me contacter</a><a href="https://linkedin.com/in/wiliangomes">LinkedIn</a></div>
+ </div>
+</div>
+<nav class="wrap scroll jump" aria-label="Sections"><button type="button" data-go="fr-approach">Approche</button><button type="button" data-go="fr-methods">Méthodes</button><button type="button" data-go="fr-c1">Cas 1</button><button type="button" data-go="fr-c2">Cas 2</button><button type="button" data-go="fr-c3">Cas 3</button><button type="button" data-go="fr-langs">Langues</button><button type="button" data-go="fr-tools">Outils</button></nav>
+</header>
+
+<section class="band" id="fr-approach"><div class="wrap ap">
+ <div>
+  <h2>Comment je conçois une expérience d&#x27;apprentissage</h2><p>Je pars du travail, pas du contenu. La formation n&#x27;est qu&#x27;une réponse possible : parfois une fiche pratique, un processus plus clair ou un meilleur feedback comblent l&#x27;écart de performance plus vite.</p>
+  <ol class="steps"><li><b>Analyser</b><span>Analyse des besoins et des tâches avec les managers et les experts métier ; observation et immersion pour trouver le vrai écart de performance.</span></li><li><b>Concevoir</b><span>Objectifs pédagogiques mesurables (taxonomie de Bloom) et conception à rebours : définir d&#x27;abord les preuves de réussite.</span></li><li><b>Développer</b><span>Storyboards et prototypes rapides, validés avec les experts métier ; contenus accessibles et adaptés au mobile.</span></li><li><b>Déployer</b><span>Pilote avec un petit groupe, puis déploiement avec accompagnement du changement.</span></li><li><b>Évaluer</b><span>Évaluation formative et sommative et les quatre niveaux de Kirkpatrick ; itérer à partir des données.</span></li></ol>
+ </div>
+ <div class="side"><svg class="cycle" viewBox="0 0 520 460" role="img" aria-label="Analyser → Concevoir → Développer → Déployer → Évaluer"><defs><marker id="ar-fr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2694a"/></marker></defs><circle cx="260" cy="230" r="150" fill="none" class="ring" stroke-width="2" stroke-dasharray="4 8"/><g fill="none" stroke="#f2694a" stroke-width="3" marker-end="url(#ar-fr)"><path d="M310.0 88.6A150 150 0 0 1 379.0 138.7"/><path d="M409.9 233.9A150 150 0 0 1 383.6 315.0"/><path d="M302.7 373.8A150 150 0 0 1 217.3 373.8"/><path d="M136.4 315.0A150 150 0 0 1 110.1 233.9"/><path d="M141.0 138.7A150 150 0 0 1 210.0 88.6"/></g><circle cx="260.0" cy="80.0" r="50" class="nd"/><text x="260.0" y="85.0" text-anchor="middle" class="nt">Analyser</text><circle cx="402.7" cy="183.6" r="50" class="nd"/><text x="402.7" y="188.6" text-anchor="middle" class="nt">Concevoir</text><circle cx="348.2" cy="351.4" r="50" class="nd"/><text x="348.2" y="356.4" text-anchor="middle" class="nt">Développer</text><circle cx="171.8" cy="351.4" r="50" class="nd"/><text x="171.8" y="356.4" text-anchor="middle" class="nt">Déployer</text><circle cx="117.3" cy="183.6" r="50" class="nd"/><text x="117.3" y="188.6" text-anchor="middle" class="nt">Évaluer</text><text x="260" y="226" text-anchor="middle" class="ct">Le travail réel</text><text x="260" y="252" text-anchor="middle" class="cs">personnes · tâches · résultats</text></svg>
+  <h3>Choisir le bon format</h3><p class="small">Je tiens compte de l&#x27;objectif métier, du public et de son contexte, de la complexité et de la fréquence de la tâche, des délais et des ressources disponibles.</p>
+  <div class="row"><b>Tâche simple et fréquente</b><span>Fiche pratique, checklist ou micro-learning vidéo au moment du besoin</span></div><div class="row"><b>Processus complexe ou à risque</b><span>E-learning par mises en situation, avec pratique et feedback</span></div><div class="row"><b>Compétences à accompagner</b><span>Formation en présentiel ou classes virtuelles, avec suivi sur le terrain</span></div><div class="row"><b>Nouvel outil ou processus</b><span>Accompagnement du changement : guides rapides, démonstrations, échanges avec les managers</span></div>
+ </div>
+</div></section>
+
+<section class="band tint" id="fr-methods"><div class="wrap">
+ <h2>Méthodes et cadres que j&#x27;applique</h2>
+ <div class="mgrid"><div><h3>Modèles de conception</h3><div class="chips"><span>ADDIE</span><span>SAM et itération agile</span><span>Conception à rebours (backward design)</span><span>Design thinking</span><span>Conception centrée sur l&#x27;humain</span><span>Design de services</span></div></div><div><h3>Sciences de l&#x27;apprentissage</h3><div class="chips"><span>Principes de l&#x27;andragogie</span><span>Taxonomie de Bloom</span><span>Théorie de la charge cognitive</span><span>Répétition espacée et pratique de la récupération</span><span>Étayage (scaffolding)</span><span>Classe inversée et formation hybride</span></div></div><div><h3>Expérience apprenant</h3><div class="chips"><span>Personas apprenants</span><span>Parcours apprenant (journey map)</span><span>Conception universelle de l&#x27;apprentissage (CUA)</span><span>Accessibilité (bonnes pratiques WCAG)</span><span>Gamification</span><span>Micro-learning</span></div></div><div><h3>Performance et évaluation</h3><div class="chips"><span>Analyse des besoins de formation</span><span>Conseil en performance</span><span>Aide à la performance et fiches pratiques</span><span>Grilles critériées, évaluation formative et sommative</span><span>Modèle d&#x27;évaluation de Kirkpatrick</span><span>Learning analytics et amélioration fondée sur les données</span></div></div></div>
+</div></section>
+
+<section class="band case" id="fr-c1"><div class="wrap">
+ <div class="head"><div><span class="tag">Cas 1 · Centro de Cultura Internacional · depuis 2020</span><h2>Un écosystème numérique pour l&#x27;apprentissage individuel des langues</h2><p>Les apprenants adultes en cours particuliers voulaient progresser vite à l&#x27;oral, mais le temps de cours partait dans des contenus qu&#x27;ils pouvaient étudier seuls. J&#x27;ai repensé l&#x27;expérience apprenant autour d&#x27;un modèle inversé et hybride, et conçu le LMS qui le soutient.</p><div class="facts"><div class="fact"><b>5</b><span>langues, alignées sur le CECRL</span></div><div class="fact"><b>60–80 %</b><span>du temps de cours parlé par l&#x27;apprenant</span></div><div class="fact"><b>Chaque semaine</b><span>un objectif guidé par les données</span></div></div></div>
+ <figure><img src="img/case1-site.jpg" width="1200" height="534" alt="Page d&#x27;accueil du site de l&#x27;école, présentant le LMS, les cours individuels et les learning analytics" loading="lazy"><figcaption>Le site public de l&#x27;école. J&#x27;ai conçu l&#x27;architecture des cours, le LMS et les learning analytics.</figcaption></figure></div>
+ <div class="cols"><div><h3>Analyse</h3><ul><li>Entretien diagnostique et positionnement selon les descripteurs du CECRL.</li><li>Personas et objectifs des apprenants organisés en parcours : affaires, voyage, préparation aux examens, vie quotidienne.</li></ul></div><div><h3>Solution</h3><ul><li>Classe inversée : vocabulaire, grammaire, écoute et activités sur le LMS avant chaque cours en direct.</li><li>Cours individuels en direct centrés sur l&#x27;oral, avec le même mentor.</li><li>La transcription par IA de chaque cours alimente un Cahier numérique personnel.</li><li>Communauté d&#x27;apprentissage avec des sujets de discussion hebdomadaires.</li></ul></div><div><h3>Évaluation</h3><ul><li>Les learning analytics sur l&#x27;oral et la mémorisation du vocabulaire fixent l&#x27;objectif de la semaine suivante.</li><li>Oral et écrit évalués selon des critères explicites (grilles).</li><li>Retours continus des apprenants ; note moyenne publiée de 5,0/5.</li></ul></div></div>
+</div></section>
+
+<section class="band case tint" id="fr-c2"><div class="wrap">
+ <div class="head"><div><span class="tag">Cas 2 · Cours de préparation à un examen · lancement en janvier 2027</span><h2>Préparer une équipe de bénévoles à une certification linguistique officielle</h2><p>Un projet culturel bénévole s&#x27;est fixé un objectif : que chaque bénévole obtienne en deux ans un certificat officiel d&#x27;espéranto aligné sur le CECRL (B1, B2 ou C1). Niveaux hétérogènes, peu de temps, aucune expérience d&#x27;examen. J&#x27;ai conçu le programme en ligne de 15 semaines, les supports, le dispositif de suivi et les rapports pour le financeur.</p><div class="facts"><div class="fact"><b>15 × 90 min</b><span>séances en ligne, 22 h 30</span></div><div class="fact"><b>Jusqu&#x27;à 40</b><span>apprenants ; 21 bénévoles prioritaires</span></div><div class="fact"><b>3 niveaux</b><span>simulés par chaque apprenant</span></div></div></div>
+ <figure><img src="img/case2-method.jpg" width="1100" height="618" alt="Diapositive de la proposition de cours montrant la méthode hebdomadaire : examen blanc à la maison, correction en cours, amélioration" loading="lazy"><figcaption>Une diapositive de la proposition de cours (en espéranto) : le cycle d&#x27;apprentissage hebdomadaire.</figcaption></figure></div>
+ <div class="cols"><div><h3>Choix de conception</h3><ul><li>Cycle hebdomadaire : examen blanc chronométré à la maison, correction et analyse des erreurs en cours, puis pratique ciblée.</li><li>La même structure de 90 minutes chaque semaine pour réduire la charge cognitive.</li><li>Progression B1 → B2 → C1, de la grammaire et la lecture à l&#x27;écoute, l&#x27;écrit et l&#x27;oral.</li><li>Contenus vérifiés selon le règlement officiel des examens de 2023.</li></ul></div><div><h3>Aide à la performance</h3><ul><li>Correction individuelle de chaque lettre avec la grille officielle, des codes d&#x27;erreur et trois priorités.</li><li>Carnet d&#x27;erreurs personnel, qui aide aussi à choisir le niveau d&#x27;examen.</li><li>Pratique orale en trios (candidat, examinateur, observateur) avec fiches de tâches et grilles d&#x27;observation.</li><li>Guides de l&#x27;enseignant et de l&#x27;assistant avec le calendrier de chaque tâche.</li></ul></div><div><h3>Évaluation (Kirkpatrick)</h3><ul><li>Niveau 1 · Réaction : questionnaires avant, à mi-parcours et à la fin.</li><li>Niveau 2 · Apprentissage : examens blancs notés comme le vrai examen.</li><li>Niveau 3 · Comportement : simulations orales complètes devant un jury fictif.</li><li>Niveau 4 · Résultats : résultats officiels, transmis au financeur après chaque phase.</li></ul></div></div>
+</div></section>
+
+<section class="band case" id="fr-c3"><div class="wrap">
+ <div class="head solo"><div><span class="tag">Cas 3 · Grupo PWR, voyages de stimulation · 2016–2019</span><h2>Un kit d&#x27;aide à la performance pour le back-office et les opérations sur le terrain</h2><p>Chaque voyage de stimulation impliquait des dizaines de prestataires, des centaines de détails et un accompagnateur seul, loin du bureau. En tant que responsable des opérations, je m&#x27;appuyais sur un kit standard en quatre phases (modèles, checklists et fiches pratiques) pour que chaque membre de l&#x27;équipe offre la même qualité, et que les leçons d&#x27;un voyage profitent au suivant.</p><div class="facts"><div class="fact"><b>4 phases</b><span>de l&#x27;avant à l&#x27;après-événement</span></div><div class="fact"><b>34 éléments</b><span>dans la checklist de l&#x27;accompagnateur</span></div><div class="fact"><b>2 langues</b><span>modèles fournisseurs en PT et EN</span></div></div></div></div>
+ <div class="ph"><div><b>1 · Avant</b><span>Demandes aux prestataires (RFP) en PT et EN, tableaux de coûts et de rentabilité, modèles de proposition et de contrat.</span></div><div><b>2 · Confirmation</b><span>Supports participants : programme, conseils de voyage, guide de poche, lettres de bienvenue et d&#x27;au revoir.</span></div><div><b>3 · Sur place</b><span>Checklist et kit de l&#x27;accompagnateur, suivi quotidien, gestion des incidents.</span></div><div><b>4 · Après</b><span>Enquête de satisfaction et analyse, feedback aux prestataires, rapport de voyage, bilan de rentabilité.</span></div></div>
+ <div class="ba">
+  <div><h3 class="aidh">Fiche pratique : le kit de départ de l&#x27;accompagnateur</h3><p>La checklist d&#x27;origine listait 34 éléments sur deux colonnes, sans ordre particulier. Je l&#x27;ai repensée comme une fiche pratique : éléments regroupés par type de tâche, doublons fusionnés (34 éléments sont devenus 29) et chaque groupe dans son propre onglet, pour que l&#x27;accompagnateur avance un petit groupe à la fois et voie sa progression d&#x27;un coup d&#x27;œil. La même logique vaut pour les équipes de back-office et en relation avec les prestataires : court, utilisé au moment du besoin, et relié à une boucle de feedback (enquête de satisfaction, retour aux prestataires, rapport de voyage) qui améliore la version suivante.</p><p class="small">Exemple interactif : cochez les éléments pour voir la progression. Rien n&#x27;est enregistré ni envoyé.</p></div>
+  <div class="card kit" data-ready="{k} sur {n} prêts">
+   <h3>Avant le départ : kit de l&#x27;accompagnateur</h3><div class="count"></div><div class="bar"><i></i></div><div class="tabs" role="tablist"><button type="button" role="tab" id="fr-t0" aria-controls="fr-p0" aria-selected="true" tabindex="0"><span>Documents et listes</span><small></small></button><button type="button" role="tab" id="fr-t1" aria-controls="fr-p1" aria-selected="false" tabindex="-1"><span>Soin des participants</span><small></small></button><button type="button" role="tab" id="fr-t2" aria-controls="fr-p2" aria-selected="false" tabindex="-1"><span>Sur le terrain</span><small></small></button><button type="button" role="tab" id="fr-t3" aria-controls="fr-p3" aria-selected="false" tabindex="-1"><span>Argent</span><small></small></button><button type="button" role="tab" id="fr-t4" aria-controls="fr-p4" aria-selected="false" tabindex="-1"><span>Après le voyage</span><small></small></button></div><div class="grp" role="tabpanel" id="fr-p0" aria-labelledby="fr-t0"><label><input type="checkbox" id="fr-c1"> Programme jour par jour</label><label><input type="checkbox" id="fr-c2"> Vols aller, par ordre alphabétique et par vol</label><label><input type="checkbox" id="fr-c3"> Vols retour, par ordre alphabétique et par vol</label><label><input type="checkbox" id="fr-c4"> Listes des vols intérieurs et sur place</label><label><input type="checkbox" id="fr-c5"> Listes de répartition des chambres</label><label><input type="checkbox" id="fr-c6"> Copies des passeports</label><label><input type="checkbox" id="fr-c7"> Deux planches d&#x27;étiquettes nominatives</label><button type="button" class="next">Groupe suivant →</button></div><div class="grp" role="tabpanel" id="fr-p1" aria-labelledby="fr-t1" hidden><label><input type="checkbox" id="fr-c8"> Liste des restrictions alimentaires</label><label><input type="checkbox" id="fr-c9"> Liste des problèmes de santé</label><label><input type="checkbox" id="fr-c10"> Assurance santé du groupe et de l&#x27;équipe</label><label><input type="checkbox" id="fr-c11"> Trousse de premiers secours</label><label><input type="checkbox" id="fr-c12"> Liste des anniversaires</label><label><input type="checkbox" id="fr-c13"> Planning de remise des cadeaux</label><label><input type="checkbox" id="fr-c14"> Copie des conseils de voyage</label><button type="button" class="next">Groupe suivant →</button></div><div class="grp" role="tabpanel" id="fr-p2" aria-labelledby="fr-t2" hidden><label><input type="checkbox" id="fr-c15"> Numéros utiles</label><label><input type="checkbox" id="fr-c16"> Panneaux d&#x27;aéroport et d&#x27;autocar</label><label><input type="checkbox" id="fr-c17"> Téléphones ou radios</label><label><input type="checkbox" id="fr-c18"> Cartes locales et cartes de visite</label><label><input type="checkbox" id="fr-c19"> Menus</label><label><input type="checkbox" id="fr-c20"> Lettres de bienvenue, d&#x27;au revoir et autres</label><label><input type="checkbox" id="fr-c21"> Rapport d&#x27;inspection des prestataires</label><button type="button" class="next">Groupe suivant →</button></div><div class="grp" role="tabpanel" id="fr-p3" aria-labelledby="fr-t3" hidden><label><input type="checkbox" id="fr-c22"> Carte de crédit de l&#x27;entreprise</label><label><input type="checkbox" id="fr-c23"> Carte de débit pour les espèces</label><label><input type="checkbox" id="fr-c24"> Argent de poche des participants</label><label><input type="checkbox" id="fr-c25"> Liste de signatures de l&#x27;argent de poche</label><label><input type="checkbox" id="fr-c26"> Tableau des dépenses du voyage</label><button type="button" class="next">Groupe suivant →</button></div><div class="grp" role="tabpanel" id="fr-p4" aria-labelledby="fr-t4" hidden><label><input type="checkbox" id="fr-c27"> Formulaires de satisfaction des participants</label><label><input type="checkbox" id="fr-c28"> Note de frais</label><label><input type="checkbox" id="fr-c29"> Rapport de fin de voyage</label></div>
+   <button class="reset" type="button">Tout décocher</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band li" id="fr-langs"><div class="wrap two">
+ <div><h2>Langues et expérience internationale</h2><p>Je travaille à l&#x27;aise entre les langues et les cultures : j&#x27;ai formé, coordonné et accompagné des personnes de nombreux pays, en présentiel comme à distance.</p>
+  <div class="lgs"><div class="lg"><div class="lt"><b>Portugais</b><span>Langue maternelle</span></div><div class="lb"><i style="width:100%"></i></div></div><div class="lg"><div class="lt"><b>Anglais</b><span>Courant</span></div><div class="lb"><i style="width:92%"></i></div></div><div class="lg"><div class="lt"><b>Français</b><span>Courant</span></div><div class="lb"><i style="width:88%"></i></div></div><div class="lg"><div class="lt"><b>Espagnol</b><span>Courant</span></div><div class="lb"><i style="width:90%"></i></div></div><div class="lg"><div class="lt"><b>Espéranto</b><span>Courant · certifié C1 (UEA-KER, 2018)</span></div><div class="lb"><i style="width:88%"></i></div></div><div class="lg"><div class="lt"><b>Russe</b><span>Notions à intermédiaire</span></div><div class="lb"><i style="width:35%"></i></div></div></div>
+ </div>
+ <div><div class="facts"><div class="fact"><b>26</b><span>pays visités</span></div><div class="fact"><b>22</b><span>pays où j&#x27;ai coordonné des voyages de stimulation</span></div><div class="fact"><b>PT · EN · FR</b><span>traducteur technique de formation</span></div></div><ul><li>Séjours d&#x27;études linguistiques à Montréal, Canada (ILSC, 2014 ; Sprachcaffe, 2018).</li><li>Vie et travail à Malte comme chef de projet en voyages de stimulation et événements internationaux (2019–2020).</li><li>Coordination de groupes d&#x27;entreprise sur place à l&#x27;étranger et travail quotidien avec agences réceptives, hôtels et prestataires, en anglais et en espagnol.</li><li>Guide touristique agréé (CADASTUR) : excursions en espéranto lors de congrès au Brésil et groupes guidés au Portugal.</li><li>Co-organisateur de congrès régionaux d&#x27;espéranto au Brésil.</li></ul></div>
+</div></section>
+
+<section class="band tint" id="fr-tools"><div class="wrap two">
+ <div><h2>Outils que j&#x27;utilise</h2><div class="chips"><span>Conception et administration de LMS (plateforme propre)</span><span>Google Classroom</span><span>Google Meet</span><span>Google Workspace</span><span>Microsoft 365</span><span>Claude (IA générative)</span><span>Google Gemini (Certified Educator)</span><span>Articulate Storyline 360 (initiation)</span><span>Tableaux de bord de learning analytics</span><span>Questionnaires, formulaires et grilles</span></div></div>
+ <div><h2>Formation</h2><ul><li>Spécialisation en ingénierie pédagogique (UFR, en cours)</li><li>Spécialisation en compétences numériques (UERN, en cours)</li><li>Spécialisation en linguistique appliquée (UFMS)</li><li>Spécialisation en pratiques pédagogiques (IFNMG)</li><li>Licence en traduction PT/EN/FR et en enseignement des langues (Mackenzie)</li></ul></div>
+</div></section>
+
+<footer class="band foot" id="fr-contact"><div class="wrap">
+ <h2>Parlons-en</h2><p>Je serai ravi de vous présenter des exemples de cours, de supports et de learning analytics lors d&#x27;un entretien.</p>
+ <p class="contact">wilian.gomes@culturainternacional.net · +55 11 96122-5983 · <a href="https://linkedin.com/in/wiliangomes">linkedin.com/in/wiliangomes</a><br>São José dos Campos, Brésil · à distance</p>
+</div></footer>
+</main><main lang="pt" id="m-pt" hidden>
+<header class="band hero"><div class="wrap">
+ <div class="who">
+  <img class="photo" src="img/wilian.jpg" width="260" height="260" alt="Retrato de Wilian Gomes da Silva">
+  <div>
+   <div class="role">Learning Experience Designer · Designer Instrucional · Designer Educacional</div>
+   <h1>Wilian Gomes da Silva</h1>
+   <p class="kw">Análise de necessidades · Andragogia · Suporte ao desempenho · Learning analytics · IA no desenvolvimento de conteúdo</p>
+  </div>
+ </div>
+ <div class="pitch">
+  <p class="lead">Eu desenho experiências de aprendizagem que partem do trabalho real: analiso onde o desempenho falha, desenho a solução mais simples para as pessoas fazerem o trabalho certo e meço se funcionou.</p>
+  <p>Sete anos liderando equipes operacionais em viagens corporativas e eventos e, desde 2020, todo o ciclo do design instrucional, da análise de necessidades à avaliação, na minha própria escola digital. Idiomas: português, inglês, francês, espanhol e esperanto.</p>
+  <div class="links"><a class="cta" href="#contact-pt" data-go="pt-contact">Fale comigo</a><a href="https://linkedin.com/in/wiliangomes">LinkedIn</a></div>
+ </div>
+</div>
+<nav class="wrap scroll jump" aria-label="Sections"><button type="button" data-go="pt-approach">Abordagem</button><button type="button" data-go="pt-methods">Métodos</button><button type="button" data-go="pt-c1">Case 1</button><button type="button" data-go="pt-c2">Case 2</button><button type="button" data-go="pt-c3">Case 3</button><button type="button" data-go="pt-langs">Idiomas</button><button type="button" data-go="pt-tools">Ferramentas</button></nav>
+</header>
+
+<section class="band" id="pt-approach"><div class="wrap ap">
+ <div>
+  <h2>Como eu desenho uma experiência de aprendizagem</h2><p>Eu começo pelo trabalho, não pelo conteúdo. Treinamento é só uma das respostas possíveis: às vezes um job aid, um processo mais claro ou um feedback melhor fecham a lacuna de desempenho mais rápido.</p>
+  <ol class="steps"><li><b>Analisar</b><span>Análise de necessidades e de tarefas com líderes e especialistas (SMEs); observação e job shadowing para achar a lacuna real de desempenho.</span></li><li><b>Desenhar</b><span>Objetivos de aprendizagem mensuráveis (taxonomia de Bloom) e design reverso: primeiro defino a evidência de sucesso.</span></li><li><b>Desenvolver</b><span>Storyboards e protótipos rápidos, revisados com os especialistas; conteúdo acessível e responsivo.</span></li><li><b>Implementar</b><span>Piloto com um grupo pequeno e depois implantação com apoio à mudança.</span></li><li><b>Avaliar</b><span>Avaliação formativa e somativa e os quatro níveis de Kirkpatrick; iteração a partir dos dados.</span></li></ol>
+ </div>
+ <div class="side"><svg class="cycle" viewBox="0 0 520 460" role="img" aria-label="Analisar → Desenhar → Desenvolver → Implementar → Avaliar"><defs><marker id="ar-pt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2694a"/></marker></defs><circle cx="260" cy="230" r="150" fill="none" class="ring" stroke-width="2" stroke-dasharray="4 8"/><g fill="none" stroke="#f2694a" stroke-width="3" marker-end="url(#ar-pt)"><path d="M310.0 88.6A150 150 0 0 1 379.0 138.7"/><path d="M409.9 233.9A150 150 0 0 1 383.6 315.0"/><path d="M302.7 373.8A150 150 0 0 1 217.3 373.8"/><path d="M136.4 315.0A150 150 0 0 1 110.1 233.9"/><path d="M141.0 138.7A150 150 0 0 1 210.0 88.6"/></g><circle cx="260.0" cy="80.0" r="50" class="nd"/><text x="260.0" y="85.0" text-anchor="middle" class="nt">Analisar</text><circle cx="402.7" cy="183.6" r="50" class="nd"/><text x="402.7" y="188.6" text-anchor="middle" class="nt">Desenhar</text><circle cx="348.2" cy="351.4" r="50" class="nd"/><text x="348.2" y="356.4" text-anchor="middle" class="nt">Desenvolver</text><circle cx="171.8" cy="351.4" r="50" class="nd"/><text x="171.8" y="356.4" text-anchor="middle" class="nt">Implementar</text><circle cx="117.3" cy="183.6" r="50" class="nd"/><text x="117.3" y="188.6" text-anchor="middle" class="nt">Avaliar</text><text x="260" y="226" text-anchor="middle" class="ct">Trabalho real</text><text x="260" y="252" text-anchor="middle" class="cs">pessoas · tarefas · resultados</text></svg>
+  <h3>Como escolho o formato</h3><p class="small">Considero o objetivo do negócio, o público e seu contexto, a complexidade e a frequência da tarefa, o prazo e os recursos disponíveis.</p>
+  <div class="row"><b>Tarefa simples e frequente</b><span>Job aid, checklist ou microlearning em vídeo no momento da necessidade</span></div><div class="row"><b>Processo complexo ou de risco</b><span>E-learning baseado em cenários, com prática e feedback</span></div><div class="row"><b>Habilidades que pedem acompanhamento</b><span>Treinamento presencial (ILT) ou sessões virtuais, com acompanhamento lado a lado</span></div><div class="row"><b>Nova ferramenta ou processo</b><span>Gestão da mudança: guias rápidos, demonstrações e tira-dúvidas com supervisores</span></div>
+ </div>
+</div></section>
+
+<section class="band tint" id="pt-methods"><div class="wrap">
+ <h2>Métodos e referenciais que aplico</h2>
+ <div class="mgrid"><div><h3>Modelos de design</h3><div class="chips"><span>ADDIE</span><span>SAM e iteração ágil</span><span>Design reverso (backward design)</span><span>Design thinking</span><span>Design centrado no ser humano</span><span>Design de serviços</span></div></div><div><h3>Ciência da aprendizagem</h3><div class="chips"><span>Princípios da andragogia</span><span>Taxonomia de Bloom</span><span>Teoria da carga cognitiva</span><span>Repetição espaçada e prática de recuperação</span><span>Andaimagem (scaffolding)</span><span>Sala de aula invertida e ensino híbrido</span></div></div><div><h3>Experiência do aprendiz</h3><div class="chips"><span>Personas de aprendizes</span><span>Jornada do aprendiz</span><span>Desenho Universal para a Aprendizagem (DUA)</span><span>Acessibilidade (boas práticas WCAG)</span><span>Gamificação</span><span>Microlearning</span></div></div><div><h3>Desempenho e avaliação</h3><div class="chips"><span>Levantamento de necessidades de treinamento (LNT)</span><span>Consultoria de desempenho</span><span>Suporte ao desempenho e job aids</span><span>Rubricas, avaliação formativa e somativa</span><span>Modelo de avaliação de Kirkpatrick</span><span>Learning analytics e melhoria baseada em dados</span></div></div></div>
+</div></section>
+
+<section class="band case" id="pt-c1"><div class="wrap">
+ <div class="head"><div><span class="tag">Case 1 · Centro de Cultura Internacional · 2020 até hoje</span><h2>Um ecossistema digital para o ensino individual de idiomas</h2><p>Os alunos adultos das aulas particulares queriam evoluir rápido na fala, mas o tempo de aula ia para conteúdos que poderiam estudar sozinhos. Redesenhei a experiência do aluno em um modelo invertido e híbrido e desenhei o LMS que o sustenta.</p><div class="facts"><div class="fact"><b>5</b><span>idiomas, alinhados ao QECR</span></div><div class="fact"><b>60–80%</b><span>do tempo de aula falado pelo aluno</span></div><div class="fact"><b>Semanal</b><span>foco definido pelos dados de cada aluno</span></div></div></div>
+ <figure><img src="img/case1-site.jpg" width="1200" height="534" alt="Página inicial do site da escola, apresentando o LMS, as aulas individuais e o learning analytics" loading="lazy"><figcaption>O site público da escola. Desenhei a arquitetura dos cursos, o LMS e o learning analytics.</figcaption></figure></div>
+ <div class="cols"><div><h3>Análise</h3><ul><li>Conversa diagnóstica e nivelamento pelos descritores do QECR.</li><li>Personas e objetivos dos alunos organizados em trilhas: negócios, viagem, preparação para exames, dia a dia.</li></ul></div><div><h3>Solução</h3><ul><li>Sala de aula invertida: vocabulário, gramática, compreensão oral e atividades no LMS antes de cada aula ao vivo.</li><li>Aulas individuais ao vivo focadas na fala, com o mesmo mentor.</li><li>A transcrição de cada aula por IA alimenta um Caderno Digital pessoal.</li><li>Comunidade de aprendizagem com temas semanais de debate.</li></ul></div><div><h3>Avaliação</h3><ul><li>O learning analytics de fala e memória de vocabulário define o foco da semana seguinte.</li><li>Fala e escrita avaliadas com critérios explícitos (rubricas).</li><li>Feedback contínuo dos alunos; nota média publicada de 5,0/5.</li></ul></div></div>
+</div></section>
+
+<section class="band case tint" id="pt-c2"><div class="wrap">
+ <div class="head"><div><span class="tag">Case 2 · Curso preparatório para exame · início em janeiro de 2027</span><h2>Preparar uma equipe de voluntários para uma certificação oficial de idioma</h2><p>Um projeto cultural voluntário definiu uma meta: todos os voluntários com certificado oficial de esperanto alinhado ao QECR (B1, B2 ou C1) em até dois anos. Níveis variados, pouco tempo e nenhuma experiência com o exame. Desenhei o programa on-line de 15 semanas, os materiais, o sistema de acompanhamento e os relatórios para o financiador.</p><div class="facts"><div class="fact"><b>15 × 90 min</b><span>encontros on-line, 22h30</span></div><div class="fact"><b>Até 40</b><span>alunos; 21 voluntários com prioridade</span></div><div class="fact"><b>3 níveis</b><span>simulados por todos os alunos</span></div></div></div>
+ <figure><img src="img/case2-method.jpg" width="1100" height="618" alt="Slide da proposta do curso mostrando o método semanal: simulado em casa, correção em aula, aprimoramento" loading="lazy"><figcaption>Um slide da proposta do curso (em esperanto): o ciclo semanal de aprendizagem.</figcaption></figure></div>
+ <div class="cols"><div><h3>Decisões de design</h3><ul><li>Ciclo semanal: simulado cronometrado em casa, correção e análise de erros em aula e depois prática dirigida.</li><li>A mesma estrutura de 90 minutos toda semana, para reduzir a carga cognitiva.</li><li>Progressão B1 → B2 → C1, da gramática e leitura à compreensão oral, escrita e prova oral.</li><li>Conteúdo conferido com o regulamento oficial dos exames de 2023.</li></ul></div><div><h3>Suporte ao desempenho</h3><ul><li>Correção individual de cada carta com a rubrica oficial, códigos de erro e três prioridades.</li><li>Caderno de erros pessoal, que também ajuda a escolher o nível do exame.</li><li>Prática oral em trios (candidato, examinador, observador) com cartões de tarefa e fichas de observação.</li><li>Manuais do professor e do monitor com o calendário de cada tarefa.</li></ul></div><div><h3>Avaliação (Kirkpatrick)</h3><ul><li>Nível 1 · Reação: pesquisas antes, no meio e no fim do curso.</li><li>Nível 2 · Aprendizagem: simulados semanais pontuados como a prova real.</li><li>Nível 3 · Comportamento: simulações orais completas diante de uma banca simulada.</li><li>Nível 4 · Resultados: resultados oficiais do exame, relatados ao financiador a cada fase.</li></ul></div></div>
+</div></section>
+
+<section class="band case" id="pt-c3"><div class="wrap">
+ <div class="head solo"><div><span class="tag">Case 3 · Grupo PWR, viagens de incentivo · 2016–2019</span><h2>Um kit de suporte ao desempenho para o back-office e a operação em campo</h2><p>Cada viagem de incentivo envolvia dezenas de fornecedores, centenas de detalhes e um coordenador de viagem trabalhando sozinho, longe do escritório. Como gerente de operações, eu contava com um kit padrão em quatro fases (modelos, checklists e job aids) para que toda a equipe entregasse a mesma qualidade e o que aprendíamos em uma viagem chegasse à seguinte.</p><div class="facts"><div class="fact"><b>4 fases</b><span>do pré ao pós-evento</span></div><div class="fact"><b>34 itens</b><span>no checklist do coordenador</span></div><div class="fact"><b>2 idiomas</b><span>modelos para fornecedores em PT e EN</span></div></div></div></div>
+ <div class="ph"><div><b>1 · Pré-evento</b><span>Solicitações a fornecedores (RFP) em PT e EN, planilhas de custos e rentabilidade, modelos de proposta e contrato.</span></div><div><b>2 · Confirmação</b><span>Materiais para participantes: roteiro, dicas de viagem, guia de bolso, cartas de boas-vindas e despedida.</span></div><div><b>3 · Em campo</b><span>Checklist e kit do coordenador, acompanhamento diário, gestão de ocorrências.</span></div><div><b>4 · Pós-evento</b><span>Pesquisa de satisfação e tabulação, feedback aos fornecedores, relatório de viagem, análise de rentabilidade.</span></div></div>
+ <div class="ba">
+  <div><h3 class="aidh">Job aid: o kit de embarque do coordenador</h3><p>O checklist original listava 34 itens em duas colunas, sem uma ordem lógica. Redesenhei como um job aid: itens agrupados por tipo de tarefa, repetidos unificados (34 itens viraram 29) e cada grupo na sua própria aba, para o coordenador avançar um grupo curto de cada vez e ver o progresso num relance. A mesma lógica vale para equipes de back-office e de relacionamento com fornecedores: curto, usado no momento da necessidade e ligado a um ciclo de feedback (pesquisa de satisfação, feedback aos fornecedores, relatório de viagem) que melhora a versão seguinte.</p><p class="small">Exemplo interativo: marque os itens para ver o progresso. Nada é salvo nem enviado.</p></div>
+  <div class="card kit" data-ready="{k} de {n} prontos">
+   <h3>Antes do embarque: kit do coordenador</h3><div class="count"></div><div class="bar"><i></i></div><div class="tabs" role="tablist"><button type="button" role="tab" id="pt-t0" aria-controls="pt-p0" aria-selected="true" tabindex="0"><span>Documentos e listas</span><small></small></button><button type="button" role="tab" id="pt-t1" aria-controls="pt-p1" aria-selected="false" tabindex="-1"><span>Cuidado com os participantes</span><small></small></button><button type="button" role="tab" id="pt-t2" aria-controls="pt-p2" aria-selected="false" tabindex="-1"><span>Em campo</span><small></small></button><button type="button" role="tab" id="pt-t3" aria-controls="pt-p3" aria-selected="false" tabindex="-1"><span>Dinheiro</span><small></small></button><button type="button" role="tab" id="pt-t4" aria-controls="pt-p4" aria-selected="false" tabindex="-1"><span>Depois da viagem</span><small></small></button></div><div class="grp" role="tabpanel" id="pt-p0" aria-labelledby="pt-t0"><label><input type="checkbox" id="pt-c1"> Roteiro dia a dia</label><label><input type="checkbox" id="pt-c2"> Voos de ida, por ordem alfabética e por voo</label><label><input type="checkbox" id="pt-c3"> Voos de volta, por ordem alfabética e por voo</label><label><input type="checkbox" id="pt-c4"> Listas de voos domésticos e no destino</label><label><input type="checkbox" id="pt-c5"> Rooming lists dos hotéis</label><label><input type="checkbox" id="pt-c6"> Cópias dos passaportes</label><label><input type="checkbox" id="pt-c7"> Duas folhas de etiquetas com nomes</label><button type="button" class="next">Próximo grupo →</button></div><div class="grp" role="tabpanel" id="pt-p1" aria-labelledby="pt-t1" hidden><label><input type="checkbox" id="pt-c8"> Lista de restrições alimentares</label><label><input type="checkbox" id="pt-c9"> Lista de problemas de saúde</label><label><input type="checkbox" id="pt-c10"> Seguro saúde do grupo e da equipe</label><label><input type="checkbox" id="pt-c11"> Kit de primeiros socorros</label><label><input type="checkbox" id="pt-c12"> Lista de aniversários</label><label><input type="checkbox" id="pt-c13"> Grade de entrega de brindes</label><label><input type="checkbox" id="pt-c14"> Cópia das dicas de viagem</label><button type="button" class="next">Próximo grupo →</button></div><div class="grp" role="tabpanel" id="pt-p2" aria-labelledby="pt-t2" hidden><label><input type="checkbox" id="pt-c15"> Telefones úteis</label><label><input type="checkbox" id="pt-c16"> Placas do aeroporto e dos ônibus</label><label><input type="checkbox" id="pt-c17"> Celulares ou rádios</label><label><input type="checkbox" id="pt-c18"> Cartões locais e de visita</label><label><input type="checkbox" id="pt-c19"> Menus</label><label><input type="checkbox" id="pt-c20"> Cartas de boas-vindas, despedida e outras</label><label><input type="checkbox" id="pt-c21"> Relatório de inspeção dos fornecedores</label><button type="button" class="next">Próximo grupo →</button></div><div class="grp" role="tabpanel" id="pt-p3" aria-labelledby="pt-t3" hidden><label><input type="checkbox" id="pt-c22"> Cartão de crédito corporativo</label><label><input type="checkbox" id="pt-c23"> Cartão de débito para saques</label><label><input type="checkbox" id="pt-c24"> Cash allowance dos participantes</label><label><input type="checkbox" id="pt-c25"> Lista de assinaturas do cash allowance</label><label><input type="checkbox" id="pt-c26"> Planilha de gastos da viagem</label><button type="button" class="next">Próximo grupo →</button></div><div class="grp" role="tabpanel" id="pt-p4" aria-labelledby="pt-t4" hidden><label><input type="checkbox" id="pt-c27"> Formulários de satisfação dos participantes</label><label><input type="checkbox" id="pt-c28"> Relatório de despesas</label><label><input type="checkbox" id="pt-c29"> Relatório pós-viagem</label></div>
+   <button class="reset" type="button">Limpar tudo</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band li" id="pt-langs"><div class="wrap two">
+ <div><h2>Idiomas e experiência internacional</h2><p>Trabalho com naturalidade entre idiomas e culturas: já treinei, coordenei e atendi pessoas de muitos países, presencialmente e on-line.</p>
+  <div class="lgs"><div class="lg"><div class="lt"><b>Português</b><span>Nativo</span></div><div class="lb"><i style="width:100%"></i></div></div><div class="lg"><div class="lt"><b>Inglês</b><span>Fluente</span></div><div class="lb"><i style="width:92%"></i></div></div><div class="lg"><div class="lt"><b>Francês</b><span>Fluente</span></div><div class="lb"><i style="width:88%"></i></div></div><div class="lg"><div class="lt"><b>Espanhol</b><span>Fluente</span></div><div class="lb"><i style="width:90%"></i></div></div><div class="lg"><div class="lt"><b>Esperanto</b><span>Fluente · certificado C1 (UEA-KER, 2018)</span></div><div class="lb"><i style="width:88%"></i></div></div><div class="lg"><div class="lt"><b>Russo</b><span>Básico a intermediário</span></div><div class="lb"><i style="width:35%"></i></div></div></div>
+ </div>
+ <div><div class="facts"><div class="fact"><b>26</b><span>países visitados</span></div><div class="fact"><b>22</b><span>países onde coordenei viagens de incentivo corporativas</span></div><div class="fact"><b>PT · EN · FR</b><span>formação em tradução técnica</span></div></div><ul><li>Fiz cursos de idiomas em Montreal, no Canadá (ILSC, 2014; Sprachcaffe, 2018).</li><li>Morei e trabalhei em Malta como gerente de projetos de viagens de incentivo e eventos internacionais (2019–2020).</li><li>Coordenei grupos corporativos em campo no exterior e trabalhei diariamente com receptivos, hotéis e fornecedores em inglês e espanhol.</li><li>Guia de turismo cadastrado (CADASTUR): excursões em esperanto em congressos no Brasil e grupos guiados em Portugal.</li><li>Coorganizador de congressos regionais de esperanto no Brasil.</li></ul></div>
+</div></section>
+
+<section class="band tint" id="pt-tools"><div class="wrap two">
+ <div><h2>Ferramentas que uso</h2><div class="chips"><span>Desenho e administração de LMS (plataforma própria)</span><span>Google Classroom</span><span>Google Meet</span><span>Google Workspace</span><span>Microsoft 365</span><span>Claude (IA generativa)</span><span>Google Gemini (Certified Educator)</span><span>Articulate Storyline 360 (introdutório)</span><span>Painéis de learning analytics</span><span>Pesquisas, formulários e rubricas</span></div></div>
+ <div><h2>Formação</h2><ul><li>Especialização em Design Educacional (UFR, em andamento)</li><li>Especialização em Competências Digitais (UERN, em andamento)</li><li>Especialização em Linguística Aplicada (UFMS)</li><li>Especialização em Práticas Pedagógicas (IFNMG)</li><li>Bacharelado em Tradução PT/EN/FR e Licenciatura em Letras (Mackenzie)</li></ul></div>
+</div></section>
+
+<footer class="band foot" id="pt-contact"><div class="wrap">
+ <h2>Vamos conversar</h2><p>Terei prazer em apresentar exemplos de cursos, materiais e learning analytics numa entrevista.</p>
+ <p class="contact">wilian.gomes@culturainternacional.net · +55 11 96122-5983 · <a href="https://linkedin.com/in/wiliangomes">linkedin.com/in/wiliangomes</a><br>São José dos Campos, Brasil · remoto</p>
+</div></footer>
+</main>
+<script>{
+const langs=["en","fr","pt"];
+let cur="en";
+try{const s=localStorage.getItem("wg-lang");if(langs.includes(s))cur=s}catch(e){}
+const show=l=>{
+  cur=l;
+  for(const x of langs){const m=document.getElementById("m-"+x);if(m)m.hidden=x!==l}
+  document.documentElement.lang=l;
+  for(const b of document.querySelectorAll(".langbar button"))b.setAttribute("aria-pressed",String(b.dataset.lang===l));
+  try{localStorage.setItem("wg-lang",l)}catch(e){}
+};
+document.querySelector(".langbar").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)show(b.dataset.lang)});
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(!g)return;
+  const t=document.getElementById(g.dataset.go);
+  if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+});
+for(const k of document.querySelectorAll(".kit")){
+  const boxes=[...k.querySelectorAll("input")],fill=k.querySelector(".bar i"),cnt=k.querySelector(".count"),tpl=k.dataset.ready;
+  const tabs=[...k.querySelectorAll("[role=tab]")],pans=[...k.querySelectorAll("[role=tabpanel]")];
+  const pick=(i,focus)=>{tabs.forEach((t,j)=>{t.setAttribute("aria-selected",String(i===j));t.tabIndex=i===j?0:-1;pans[j].hidden=i!==j});if(focus)tabs[i].focus();tabs[i].scrollIntoView({block:"nearest",inline:"nearest"})};
+  const upd=()=>{
+    const n=boxes.filter(b=>b.checked).length;
+    cnt.textContent=tpl.replace("{k}",n).replace("{n}",boxes.length);
+    fill.style.width=(n/boxes.length*100)+"%";
+    pans.forEach((p,i)=>{const b=[...p.querySelectorAll("input")],c=b.filter(x=>x.checked).length;tabs[i].querySelector("small").textContent=c+"/"+b.length;tabs[i].classList.toggle("done",c===b.length)});
+  };
+  k.addEventListener("click",e=>{
+    const t=e.target.closest("[role=tab]");if(t){pick(tabs.indexOf(t));return}
+    const nx=e.target.closest(".next");if(nx){pick(pans.indexOf(nx.closest("[role=tabpanel]"))+1,true)}
+  });
+  k.querySelector(".tabs").addEventListener("keydown",e=>{
+    const i=tabs.indexOf(document.activeElement);if(i<0)return;
+    const m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(m){e.preventDefault();pick((i+m+tabs.length)%tabs.length,true)}
+    else if(e.key==="Home"){e.preventDefault();pick(0,true)}else if(e.key==="End"){e.preventDefault();pick(tabs.length-1,true)}
+  });
+  k.addEventListener("change",upd);
+  k.querySelector(".reset").addEventListener("click",()=>{boxes.forEach(b=>b.checked=false);upd();pick(0)});
+  upd();
+}
+show(cur);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
